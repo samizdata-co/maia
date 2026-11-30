@@ -48,5 +48,5 @@ web component (`<mozaic-chart project chart locale>`, drawn in a Shadow DOM in t
 from `@samizdata/mozaic/embed`, a `vite.element.config.ts` that exports
 `defineConfig(elementConfig({ outDir: '../output/charts/build' }))` from `@samizdata/mozaic/vite`, and
 `"build": "vite build && vite build -c vite.element.config.ts"`. That writes `element.js` next to `embed.js`;
-`elementCode()` writes the snippet. It runs the project's code in the publisher's page and needs JavaScript,
+`elementCode()` writes the snippet; with `image` (the chart's `web.png` from `pnpm export`, uploaded where readers can load it) and `alt`, its fallback shows a picture of the chart where the script doesn't run. It runs the project's code in the publisher's page and needs JavaScript,
 so say so, and keep the iframe codes too. Details: the embedding guide in the mozaic docs.
