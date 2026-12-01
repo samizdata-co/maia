@@ -89,10 +89,10 @@ To bump a Quarto extension, install it into a scratch Quarto project (`quarto ad
 
 maia is the only scaffolder for mozaic projects (mozaic's own `create-mozaic` was retired), so `charts/` must follow each mozaic release:
 
-- Set `mozaic_version` in `copier.yml` to the released version. `test_mozaic_version_matches_mozaic` compares it with a sibling `../mozaic` checkout and fails while they differ.
+- There is no version to bump: `charts/package.json` asks for mozaic's `latest`, and Copier's tasks (`pnpm update @samizdata/mozaic`) move each project to the newest release on copy and update. A mozaic release on its own needs no template release.
 - When mozaic changes what a chart project needs (the example chart, the embed routes, `vite.config.ts`, conventions for agents), port it into `template/{% if charts == 'mozaic' %}charts{% endif %}/` and the `mozaic-chart` skill. mozaic's release notes (`packages/mozaic/CHANGELOG.md`) say what changed.
 - Generate a charts project and run `pnpm install && pnpm check && pnpm build` in its `charts/` before tagging.
-- Release as a minor version (a patch for a mozaic patch release with no template changes).
+- Release as a minor version when you port template changes.
 
 `mozaic_path` (hidden; `--data mozaic_path=/abs/path/to/mozaic`) links a local checkout instead of npm. It is not recorded in `.copier-answers.yml`, so linked projects pass it again on `copier update`.
 

@@ -88,13 +88,6 @@ chart_locales:
     Use en, ro and ru, separated by commas.
     {% endif %}{% endfor %}
 
-# mozaic release the charts install from npm. Not asked; bump it after each mozaic release
-# (tests/test_generation.py checks it against a sibling mozaic checkout).
-mozaic_version:
-  type: str
-  default: "0.19.0"
-  when: false
-
 # Where ZdG charts are hosted: one Worker serving every story at <grafice_url><project_slug>/,
 # deployed from the grafice repo (a sibling of the project) by `pnpm upload` in charts/. Not asked.
 grafice_url:
@@ -133,3 +126,6 @@ _tasks:
     when: "{{ virtual_env == 'uv' and notebook == 'Jupyter' }}"
   - command: pnpm install --dir charts
     when: "{{ charts == 'mozaic' }}"
+  # The charts follow mozaic's `latest` release: on every copy and update, move the lockfile to it.
+  - command: pnpm --dir charts update @samizdata/mozaic
+    when: "{{ charts == 'mozaic' and not mozaic_path }}"

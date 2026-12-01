@@ -219,8 +219,10 @@ class GenerationTests(unittest.TestCase):
         charts = project / 'charts'
         package = json.loads((charts / 'package.json').read_text())
         self.assertEqual(package['name'], 'plain-test-charts')
-        version = self.copier_default('mozaic_version')
-        self.assertEqual(package['dependencies']['@samizdata/mozaic'], f'^{version}')
+        # Always the newest mozaic: no version to bump in the template after each mozaic release,
+        # and no waiting for pnpm's minimum release age.
+        self.assertEqual(package['dependencies']['@samizdata/mozaic'], 'latest')
+        self.assertIn("- '@samizdata/mozaic'", (charts / 'pnpm-workspace.yaml').read_text())
         # The mozaic command ships with @samizdata/mozaic (since 0.7.0).
         self.assertNotIn('@samizdata/mozaic-cli', package['devDependencies'])
         self.assertEqual(package['scripts']['export'], 'mozaic export ../output/charts/build --out ../output/charts/exports')
@@ -275,12 +277,12 @@ class GenerationTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('Use an absolute path', result.stderr)
 
-    def test_mozaic_version_matches_mozaic(self):
-        source = ROOT.parent / 'mozaic/packages/mozaic/package.json'
-        if not source.is_file():
-            self.skipTest('no sibling mozaic checkout')
-        released = json.loads(source.read_text())['version']
-        self.assertEqual(self.copier_default('mozaic_version'), released)
+    def test_mozaic_follows_latest_release(self):
+        config = (ROOT / 'copier.yml').read_text()
+        self.assertNotIn('mozaic_version', config)
+        # Copier's tasks move the lockfile to the newest mozaic on copy and update, unless linked.
+        self.assertIn('pnpm --dir charts update @samizdata/mozaic', config)
+        self.assertIn("charts == 'mozaic' and not mozaic_path", config)
 
     def test_mozaic_charts_without_outlet_use_base(self):
         project = self.generate('outlet=none', 'charts=mozaic', 'chart_locales=en,ro')

@@ -1,0 +1,4 @@
+# mozaic is our own library: take each release as soon as it is out. Without this, pnpm's minimum
+# release age keeps `latest` on an older mozaic for a while after every release.
+minimumReleaseAgeExclude:
+  - '@samizdata/mozaic'
