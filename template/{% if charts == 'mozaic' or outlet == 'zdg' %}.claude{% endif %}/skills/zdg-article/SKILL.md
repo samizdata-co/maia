@@ -152,8 +152,9 @@ departe de ce am avut în anii precedenți sau de ce ar putea urma."*
 
 **Sections.** Three or four `##` subheads, each a short question the reader would ask next, in a
 logical order — the cause, the mechanism, the comparison: „De ce se majorează costul gazului?”, „De
-unde vine gazul?", „De ce nu mai cumpărăm gaz din Rusia?”, „Cât costă gazul în alte țări?”. The first
-sentence under each subhead answers it; the rest gives evidence, context and caveats.
+unde vine gazul?", „De ce nu mai cumpărăm gaz din Rusia?”, „Cât costă gazul în alte țări?”. The section
+answers it with evidence, context and caveats. Don't open the section with a short reply to the
+subhead („Mai puțin de jumătate.”, „Pentru judecători, aproape.”): start with the facts.
 
 **Charts.** Each chart goes after the paragraph that makes its point. The text gives the headline
 number; the chart gives the detail, so don't walk through it or write „în graficul de mai jos”. One
@@ -209,7 +210,8 @@ următorul cutremur mare doar parțial pregătită…").
 
 - Decimal comma: `5,7`, `26,14 lei`. Four-digit numbers without a separator: `2795 de clădiri`,
   `de 4000 de ori`, `1883 de dolari`. Larger numbers in words where possible (`893 de milioane de metri
-  cubi`, `15,5 miliarde de lei`), otherwise a dot: `12.500`.
+  cubi`, `15,5 miliarde de lei`), otherwise a no-break space (U+00A0) between groups of three: `12 500`,
+  as in the charts, so the number never breaks across lines. Never a dot.
 - "de" after numbers whose last two digits are 20 or more: `25 de ani`, `500 de ori`, `32 de ori`, but
   `13 cutremure`, `2–3 %`.
 - Percent with a space: `56 %`, `2–3 %`.
@@ -242,7 +244,7 @@ context or a comparison with sources, never padding.
 ## Checklist
 
 - The lede works alone and holds the main numbers.
-- Every subhead is a question that the first sentence under it answers.
+- Every subhead is a question that its section answers, without a one-line reply to open it.
 - Every number has a source in the sentence or a link, matches the data and charts in the project, and
   has a scale.
 - Sources follow the priority order: ZdG searched first and linked where it covers the fact; nothing
